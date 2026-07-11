@@ -52,12 +52,12 @@ class Client
             );
         }
 
-        $this->baseUrl = $config['api_url'] ?? 'https://api.mockfactory.io/v1';
+        $this->baseUrl = $config['api_url'] ?? 'https://mockfactory.io/api/v1';
 
         $this->httpClient = new HttpClient([
             'base_uri' => $this->baseUrl,
             'headers'  => [
-                'Authorization' => 'Bearer ' . $this->apiKey,
+                'X-API-Key'    => $this->apiKey,
                 'Content-Type'  => 'application/json',
                 'User-Agent'    => 'mocklib-php/0.2.0',
             ],
